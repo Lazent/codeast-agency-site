@@ -1,31 +1,29 @@
-import Header from './components/Header'
-import Hero from './sections/Hero'
-import Features from './sections/Features'
-import Pricing from './sections/Pricing'
-import { Box } from '@mui/material'
-import Contact from './sections/Contact'
-import About from './sections/About'
-import Footer from './components/Footer'
-import { Routes, Route } from 'react-router-dom'
-import InterviewPrep from './sections/InterviewPrep'
+import { useEffect } from "react";
+import Experience from "./components/Experience";
+import Navbar from "./components/Navbar";
+import LegalPage from "./components/LegalPage";
+import { DOC_BY_PATH } from "./lib/legal";
 
-function App() {
+/**
+ * Minimalny routing oparty o pathname (bez react-router).
+ * /polityka-prywatnosci, /cookies, /regulamin  → dokumenty prawne
+ * wszystko inne                                  → strona główna
+ * Na hostingu ustaw fallback SPA (wszystkie ścieżki → index.html), patrz SETUP.md.
+ */
+export default function App() {
+  const path = window.location.pathname.replace(/\/+$/, "") || "/";
+  const doc = DOC_BY_PATH[path];
+
+  useEffect(() => {
+    if (!doc) document.title = "CODEAST | Digital Engineering Agency";
+  }, [doc]);
+
+  if (doc) return <LegalPage doc={doc} />;
+
   return (
-    <Routes>
-      <Route path="/" element={
-        <Box sx={{ width: '100%', overflowX: 'hidden' }}>
-          <Header />
-          <Hero />
-          <About />
-          <Features />
-          <Pricing />
-          <Contact />
-          <Footer />
-        </Box>
-      } />
-      <Route path="/interview-prep" element={<InterviewPrep />} />
-    </Routes>
-  )
+    <>
+      <Navbar />
+      <Experience />
+    </>
+  );
 }
-
-export default App
